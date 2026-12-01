@@ -6,7 +6,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     respond(['success' => false, 'message' => 'Method not allowed'], 405);
 }
 
-$search = trim($_GET['search'] ?? '');
+$search = $_GET['search'] ?? '';
+if (!is_string($search)) {
+    respond(['success' => false, 'message' => 'Search must be plain text.'], 400);
+}
+
+$search = trim($search);
+if (mb_strlen($search) > 100) {
+    respond(['success' => false, 'message' => 'Search text must be 100 characters or fewer.'], 400);
+}
 
 try {
     if ($search !== '') {
@@ -19,5 +27,5 @@ try {
     }
     respond(['success' => true, 'data' => $stmt->fetchAll()]);
 } catch (PDOException $e) {
-    respond(['success' => false, 'message' => 'Database error'], 500);
+    respond(['success' => false, 'message' => 'Could not load student records. Please try again later.'], 500);
 }
