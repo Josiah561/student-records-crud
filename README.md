@@ -6,7 +6,7 @@ A CRUD web app (PHP + MySQL backend, JavaScript frontend) built by a team of fiv
 
 | Member | Role | Feature | Branch |
 |---|---|---|---|
-| Josiah (Member 1) | Team Leader / Repo Maintainer | Setup, database, docs | feature/setup-docs |
+| Bandong (Member 1) | Team Leader / Repo Maintainer | Setup, database, docs | feature/setup-docs |
 | Balderama (Member 2) | Full-stack developer | Create: add a student | feature/create |
 | Balean (Member 3) | Full-stack developer | Read: list + search | feature/read |
 | Baltazar (Member 4) | Full-stack developer | Update: edit a student | feature/update |
@@ -21,3 +21,30 @@ A CRUD web app (PHP + MySQL backend, JavaScript frontend) built by a team of fiv
 ## Setup
 
 1. Clone the repo into your Docker web folder:
+
+       cd C:\docker-php83\src
+       git clone https://github.com/Josiah561/student-records-crud.git
+
+2. Start Docker Desktop and make sure the containers are running (`docker ps`).
+3. Open phpMyAdmin (default http://localhost:8081/), log in with `root` / `rootpassword`.
+4. Click **Import**, choose `database/database.sql`, and click **Go**.
+5. Optional: import `database/seed.sql` for 5 sample students.
+6. Open the app at `http://localhost:8082/student-records-crud/`.
+
+Ports depend on your `docker-compose.yml`. Run `docker ps` and use the left number of each container's port mapping.
+
+## Folder Structure
+
+- `api/` PHP endpoints (create, read, update, delete)
+- `js/` JavaScript frontend modules
+- `css/` styles
+- `config/` database connection
+- `database/` SQL files
+
+## Team Workflow
+
+- Nobody pushes directly to `main`.
+- Every change goes through a pull request with at least one approval.
+- Commit messages use the prefixes `feat:`, `fix:`, `docs:`, `style:`, `chore:`.
+
+Team motto: TBD
