@@ -65,3 +65,4 @@ Team mottos:
 - Balean: Code together, ship together.
 - Baniago: We Commit, We Push, We Huss
 - Baltazar: Take the risk or keep the change
+- Balderama: Trust the process
