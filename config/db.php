@@ -1,9 +1,9 @@
 <?php
 // Shared database connection.
-$host = 'localhost';
+$host = 'db';
 $dbname = 'student_records';
 $user = 'root';
-$pass = '';
+$pass = 'rootpassword';
 header('Content-Type: application/json');
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $pass, [
@@ -14,8 +14,7 @@ try {
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Database connection
-failed'
+        'message' => 'Database connection failed'
     ]);
     exit;
 }
