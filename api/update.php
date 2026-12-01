@@ -9,7 +9,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'PUT') {
 
 $input = getJsonInput();
 if (!is_array($input) || $input === []) {
-    respond(['success' => false, 'message' => 'Request body must contain valid JSON.'], 400);
+    respond(['success' => false, 'message' => 'Please enter valid JSON data in the request body'], 400);
 }
 
 $rawId = $input['id'] ?? null;
