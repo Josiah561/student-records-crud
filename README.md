@@ -60,11 +60,8 @@ These are for local development only. Never use them on a real server.
 - Every change goes through a pull request with at least one approval.
 - Commit messages use the prefixes `feat:`, `fix:`, `docs:`, `style:`, `chore:`.
 
-<<<<<<< HEAD
-Motto: Take the risk or keep the change
-=======
+
 Team mottos:
 - Balean: Code together, ship together.
 - Baniago: We Commit, We Push, We Huss
-
->>>>>>> main
+- Baltazar: Take the risk or keep the change
