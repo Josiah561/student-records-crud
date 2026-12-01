@@ -1,5 +1,6 @@
 <?php
 // Shared database connection.
+// Docker note: $host is the MySQL service name from docker-compose.yml.
 $host = 'db';
 $dbname = 'student_records';
 $user = 'root';
