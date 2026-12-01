@@ -8,30 +8,57 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'PUT') {
 }
 
 $input = getJsonInput();
-if (!is_array($input)) {
-    respond(['success' => false, 'message' => 'Invalid JSON payload'], 400);
+if (!is_array($input) || $input === []) {
+    respond(['success' => false, 'message' => 'Request body must contain valid JSON.'], 400);
 }
 
 $rawId = $input['id'] ?? null;
+if ($rawId === null || (is_string($rawId) && trim($rawId) === '')) {
+    respond(['success' => false, 'message' => 'Student ID is required.'], 400);
+}
 $id = is_bool($rawId) ? false : filter_var($rawId, FILTER_VALIDATE_INT);
 if ($id === false || $id <= 0) {
     respond(['success' => false, 'message' => 'Student ID must be a positive whole number.'], 400);
 }
 
-$name = is_string($input['name'] ?? null) ? trim($input['name']) : '';
-if ($name === '' || mb_strlen($name) > 100) {
-    respond(['success' => false, 'message' => 'Enter a name with 1 to 100 characters.'], 400);
+if (!isset($input['name'])) {
+    respond(['success' => false, 'message' => 'Name is required.'], 400);
+}
+if (!is_string($input['name'])) {
+    respond(['success' => false, 'message' => 'Name must be text.'], 400);
+}
+$name = trim($input['name']);
+if ($name === '') {
+    respond(['success' => false, 'message' => 'Name cannot be blank.'], 400);
+}
+if (mb_strlen($name) > 100) {
+    respond(['success' => false, 'message' => 'Name cannot exceed 100 characters.'], 400);
 }
 
-$course = is_string($input['course'] ?? null) ? trim($input['course']) : '';
-if ($course === '' || mb_strlen($course) > 50) {
-    respond(['success' => false, 'message' => 'Enter a course with 1 to 50 characters.'], 400);
+if (!isset($input['course'])) {
+    respond(['success' => false, 'message' => 'Course is required.'], 400);
+}
+if (!is_string($input['course'])) {
+    respond(['success' => false, 'message' => 'Course must be text.'], 400);
+}
+$course = trim($input['course']);
+if ($course === '') {
+    respond(['success' => false, 'message' => 'Course cannot be blank.'], 400);
+}
+if (mb_strlen($course) > 50) {
+    respond(['success' => false, 'message' => 'Course cannot exceed 50 characters.'], 400);
 }
 
 $rawYear = $input['year_level'] ?? $input['year'] ?? null;
+if ($rawYear === null || (is_string($rawYear) && trim($rawYear) === '')) {
+    respond(['success' => false, 'message' => 'Year level is required.'], 400);
+}
 $yearLevel = is_bool($rawYear) ? false : filter_var($rawYear, FILTER_VALIDATE_INT);
-if ($yearLevel === false || $yearLevel < 1 || $yearLevel > 5) {
-    respond(['success' => false, 'message' => 'Year level must be a whole number from 1 to 5.'], 400);
+if ($yearLevel === false) {
+    respond(['success' => false, 'message' => 'Year level must be a whole number.'], 400);
+}
+if ($yearLevel < 1 || $yearLevel > 5) {
+    respond(['success' => false, 'message' => 'Year level must be between 1 and 5.'], 400);
 }
 
 try {
