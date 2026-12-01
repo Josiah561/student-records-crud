@@ -1,1 +1,98 @@
-/* TODO: Member 5 - styling */
+/* Baniago: Styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+}
+
+h1 {
+  text-align: center;
+}
+
+/* Keeps the Cancel button hidden until needed */
+[hidden] {
+  display: none !important;
+}
+
+#student-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+#student-form input {
+  flex: 1 1 160px;
+}
+
+#search {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+#cancel-btn {
+  background: #6b7280;
+}
+
+#student-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+#student-table th,
+#student-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+#student-table th {
+  background: #1f2937;
+  color: #fff;
+}
+
+#student-table tbody tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+#student-table td button {
+  margin-right: 6px;
+  padding: 6px 12px;
+}
+
+/* Delete is the second button in each row */
+#student-table td button:nth-of-type(2) {
+  background: #dc2626;
+}
