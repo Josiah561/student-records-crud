@@ -41,6 +41,19 @@ Ports depend on your `docker-compose.yml`. Run `docker ps` and use the left numb
 - `config/` database connection
 - `database/` SQL files
 
+## Database Credentials (Docker)
+
+These are the local Docker defaults used by the whole team:
+
+| Setting | Value |
+|---|---|
+| Host (in `config/db.php`) | `db` (the MySQL service name in `docker-compose.yml`) |
+| Database name | `student_records` |
+| Username | `root` |
+| Password | `rootpassword` |
+
+These are for local development only. Never use them on a real server.
+
 ## Team Workflow
 
 - Nobody pushes directly to `main`.
