@@ -4,13 +4,13 @@ A CRUD web app (PHP + MySQL backend, JavaScript frontend) built by a team of fiv
 
 ## Team Members and Roles
 
-| Member | Role | Feature | Branch |
-|---|---|---|---|
-| Bandong (Member 1) | Team Leader / Repo Maintainer | Setup, database, docs | feature/setup-docs |
-| Balderama (Member 2) | Full-stack developer | Create: add a student | feature/create |
-| Balean (Member 3) | Full-stack developer | Read: list + search | feature/read |
-| Baltazar (Member 4) | Full-stack developer | Update: edit a student | feature/update |
-| Baniago (Member 5) | Full-stack developer / UI | Delete + styling | feature/delete |
+| Member               | Role                          | Feature                | Branch             |
+| -------------------- | ----------------------------- | ---------------------- | ------------------ |
+| Bandong (Member 1)   | Team Leader / Repo Maintainer | Setup, database, docs  | feature/setup-docs |
+| Balderama (Member 2) | Full-stack developer          | Create: add a student  | feature/create     |
+| Balean (Member 3)    | Full-stack developer          | Read: list + search    | feature/read       |
+| Baltazar (Member 4)  | Full-stack developer          | Update: edit a student | feature/update     |
+| Baniago (Member 5)   | Full-stack developer / UI     | Delete + styling       | feature/delete     |
 
 ## Requirements
 
@@ -22,8 +22,8 @@ A CRUD web app (PHP + MySQL backend, JavaScript frontend) built by a team of fiv
 
 1. Clone the repo into your Docker web folder:
 
-       cd C:\docker-php83\src
-       git clone https://github.com/Josiah561/student-records-crud.git
+   cd C:\docker-php83\src
+   git clone https://github.com/Josiah561/student-records-crud.git
 
 2. Start Docker Desktop and make sure the containers are running (`docker ps`).
 3. Open phpMyAdmin (default http://localhost:8081/), log in with `root` / `rootpassword`.
@@ -45,12 +45,12 @@ Ports depend on your `docker-compose.yml`. Run `docker ps` and use the left numb
 
 These are the local Docker defaults used by the whole team:
 
-| Setting | Value |
-|---|---|
+| Setting                   | Value                                                 |
+| ------------------------- | ----------------------------------------------------- |
 | Host (in `config/db.php`) | `db` (the MySQL service name in `docker-compose.yml`) |
-| Database name | `student_records` |
-| Username | `root` |
-| Password | `rootpassword` |
+| Database name             | `student_records`                                     |
+| Username                  | `root`                                                |
+| Password                  | `rootpassword`                                        |
 
 These are for local development only. Never use them on a real server.
 
@@ -60,4 +60,11 @@ These are for local development only. Never use them on a real server.
 - Every change goes through a pull request with at least one approval.
 - Commit messages use the prefixes `feat:`, `fix:`, `docs:`, `style:`, `chore:`.
 
+<<<<<<< HEAD
 Motto: Take the risk or keep the change
+=======
+Team mottos:
+- Balean: Code together, ship together.
+- Baniago: We Commit, We Push, We Huss
+
+>>>>>>> main
