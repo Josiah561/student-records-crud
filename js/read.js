@@ -13,7 +13,7 @@ async function renderTable(search) {
 
   if (!result.success) {
     students = [];
-    addMessageRow(tbody, result.message || "Failed to load records");
+    addMessageRow(tbody, result.message || "Could not load student records. Please try again.");
     return;
   }
 
