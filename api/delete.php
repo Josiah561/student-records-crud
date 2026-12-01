@@ -12,9 +12,9 @@ $id = filter_var($input['id'] ?? null, FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1]
 ]);
 
-// A missing or invalid id cannot match any record
+// Reject a missing or invalid id
 if ($id === false) {
-    respond(['success' => false, 'message' => 'Student not found'], 404);
+    respond(['success' => false, 'message' => 'Invalid or missing id'], 400);
 }
 
 try {
