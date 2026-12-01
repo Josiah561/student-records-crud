@@ -36,8 +36,9 @@ document.getElementById("student-form").addEventListener("submit", async (event)
     alert("Name and course must not be blank.");
     return;
   }
+
   if (Number.isNaN(year) || year < 1 || year > 5) {
-    alert("Year level must be between 1 and 5.");
+    alert("Invalid year level. Please enter a number from 1 to 5.");
     return;
   }
 
